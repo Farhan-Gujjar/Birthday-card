@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Happy Birthday 🎉</title>
+<style>
+  :root{
+    --bg:#fff9f2; --card:#ffffff; --accent:#ff6b6b; --muted:#6b7280;
+    --maxw:900px;
+  }
+  *{box-sizing:border-box}
+  body{font-family:'Poppins', sans-serif; margin:0; background:linear-gradient(180deg,#ffecd2,#fcb69f); color:#111827; display:flex; justify-content:center; padding:28px; min-height:100vh; overflow-x:hidden}
+  .wrap{width:100%;max-width:var(--maxw)}
+  .card{background:var(--card);border-radius:20px;padding:20px;box-shadow:0 8px 30px rgba(15,23,42,0.15);animation:fadeIn 1.2s ease}
+  header{text-align:center; margin-bottom:20px}
+  header h1{margin:0;font-size:2.2rem;color:var(--accent);animation:bounce 2s infinite}
+  header .sub{color:var(--muted);font-size:1rem;margin-top:6px}
+  .wish-banner{background:linear-gradient(90deg,#ff6b6b,#ff9f43);color:white;padding:14px;border-radius:14px;text-align:center;font-size:1.3rem;font-weight:600;margin:18px 0;animation:slideIn 1s ease}
+
+  .layout{display:grid;grid-template-columns:1fr;gap:18px}
+  .preview{border-radius:16px;overflow:hidden;background:#000;display:flex;align-items:center;justify-content:center;min-height:300px;animation:zoomIn 1s ease}
+  .preview img, .preview video{width:100%;height:100%;object-fit:cover;display:block}
+
+  .meta{padding:16px;text-align:center}
+  .title{font-weight:700;font-size:1.6rem;margin-bottom:10px;color:var(--accent)}
+  .message{font-size:1.1rem;line-height:1.5;margin:10px 0;animation:fadeInUp 1.5s ease}
+  .from{color:var(--muted);font-size:1rem;margin-top:10px}
+
+  .controls{display:flex;gap:10px;align-items:center;justify-content:center;margin-top:16px}
+  .btn{background:var(--accent);color:white;padding:8px 14px;border-radius:9px;border:none;cursor:pointer;transition:0.3s}
+  .btn:hover{opacity:0.8;transform:scale(1.05)}
+  .btn.ghost{background:transparent;color:var(--accent);border:1px solid rgba(255,107,107,0.4)}
+  .thumbs{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap;justify-content:center}
+  .thumb{width:80px;height:80px;border-radius:10px;overflow:hidden;border:2px solid transparent;background:#000;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:0.3s}
+  .thumb:hover{transform:scale(1.1)}
+  .thumb.active{border-color:var(--accent)}
+  .thumb img, .thumb video{width:100%;height:100%;object-fit:cover;display:block}
+
+  footer{margin-top:24px;text-align:center;color:var(--muted);font-size:0.9rem}
+
+  @keyframes fadeIn {from{opacity:0}to{opacity:1}}
+  @keyframes fadeInUp {from{opacity:0; transform:translateY(20px)}to{opacity:1; transform:translateY(0)}}
+  @keyframes zoomIn {from{transform:scale(0.9);opacity:0}to{transform:scale(1);opacity:1}}
+  @keyframes slideIn {from{transform:translateX(-100%);opacity:0}to{transform:translateX(0);opacity:1}}
+  @keyframes bounce {0%,20%,50%,80%,100%{transform:translateY(0)}40%{transform:translateY(-12px)}60%{transform:translateY(-6px)}}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <header>
+        <h1>🎂 Happy Birthday Dear Brother 🎂</h1>
+        <div class="sub">A small surprise made with love 💖</div>
+      </header>
+
+      <div class="wish-banner">Wishing you endless joy, health, and happiness on your special day! 🎉</div>
+
+      <div class="layout">
+        <div>
+          <div id="previewArea" class="preview"></div>
+          <div class="meta">
+            <div class="title" id="wishTitle"></div>
+            <div class="message" id="wishMessage"></div>
+            <div class="from" id="wishFrom"></div>
+
+            <div class="controls">
+              <button id="prevBtn" class="btn ghost">⟨ Prev</button>
+              <button id="nextBtn" class="btn ghost">Next ⟩</button>
+              <button id="playBtn" class="btn">Play / Pause</button>
+            </div>
+
+            <div class="thumbs" id="thumbs"></div>
+          </div>
+        </div>
+      </div>
+
+      <footer>Made with ❤️ by Farhan</footer>
+    </div>
+  </div>
+
+<script>
+/*** EDIT BELOW ***/
+const wishTitleText = "Happy Birthday Ali!";
+const wishMessageText = "Dear Sharjeel, may your Life be filled with laughter, surprises, and countless blessings. You deserve all the happiness in the world today and always!";
+const wishFromText = "— From Farhan";
+
+const media = [
+  { type: 'image', src: './data/pic1.jpg' },
+  { type: 'image', src: './data/pic2.jpg' },
+  { type: 'image', src: './data/pc3.jpg' },
+  { type: 'image', src: './data/pic4.jpg' },
+  { type: 'image', src: './data/pic5.jpg' },
+  { type: 'video', src: './data/video1.mp4' },
+  { type: 'video', src: './data/video2.mp4' },
+  { type: 'video', src: './data/video3.mp4' },
+  { type: 'video', src: './data/video4.mp4' },
+  { type: 'video', src: 'https://www.w3schools.com/html/mov_bbb.mp4' }
+];
+/*** STOP EDITING ***/
+
+const previewArea = document.getElementById('previewArea');
+const titleEl = document.getElementById('wishTitle');
+const messageEl = document.getElementById('wishMessage');
+const fromEl = document.getElementById('wishFrom');
+const thumbs = document.getElementById('thumbs');
+const prevBtn = document.getElementById('prevBtn');
+const nextBtn = document.getElementById('nextBtn');
+const playBtn = document.getElementById('playBtn');
+
+let idx = 0;
+let currentMediaEl = null;
+
+function renderText(){
+  titleEl.textContent = wishTitleText;
+  messageEl.textContent = wishMessageText;
+  fromEl.textContent = wishFromText;
+}
+
+function makeThumbItem(item, i){
+  const div = document.createElement('div');
+  div.className = 'thumb';
+  if(item.type === 'image'){
+    const img = document.createElement('img'); img.src = item.src; div.appendChild(img);
+  } else if(item.type === 'video'){
+    const v = document.createElement('video'); v.src = item.src; v.muted=true; div.appendChild(v);
+  }
+  div.onclick = ()=>{ idx=i; showMedia(); };
+  return div;
+}
+
+function renderThumbs(){
+  thumbs.innerHTML = '';
+  media.forEach((m,i)=>{
+    const t = makeThumbItem(m,i);
+    if(i===idx) t.classList.add('active');
+    thumbs.appendChild(t);
+  });
+}
+
+function showMedia(){
+  previewArea.innerHTML = '';
+  currentMediaEl = null;
+  if(media.length === 0){ previewArea.textContent='No media added'; return; }
+  const item = media[idx];
+  if(item.type==='image'){
+    const img = document.createElement('img'); img.src=item.src; previewArea.appendChild(img); currentMediaEl=img;
+  } else if(item.type==='video'){
+    const v = document.createElement('video'); v.src=item.src; v.controls=true; v.playsInline=true; previewArea.appendChild(v); currentMediaEl=v;
+  }
+  renderThumbs();
+}
+
+prevBtn.onclick=()=>{ if(media.length===0) return; idx=(idx-1+media.length)%media.length; showMedia(); };
+nextBtn.onclick=()=>{ if(media.length===0) return; idx=(idx+1)%media.length; showMedia(); };
+playBtn.onclick=()=>{ if(currentMediaEl && currentMediaEl.tagName==='VIDEO'){ currentMediaEl.paused? currentMediaEl.play(): currentMediaEl.pause(); } };
+
+window.addEventListener('keydown',(e)=>{ if(e.key==='ArrowLeft') prevBtn.click(); if(e.key==='ArrowRight') nextBtn.click(); });
+
+renderText();
+showMedia();
+</script>
+</body>
+</html>
